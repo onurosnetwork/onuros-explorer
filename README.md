@@ -1,62 +1,40 @@
-# Onuros Blockchain Explorer & Web Suite (`onuros-explorer`)
+# Onuros Explorer — Experimental Read-Only Web Suite
 
-> **Next-Generation Zero-Knowledge L1 Blockchain Explorer, In-Browser Shielded Web Wallet & WebAssembly Engine**
+> **SECURITY STATUS: INFORMATIONAL ONLY — NOT AN INDEPENDENT LIGHT CLIENT OR PRODUCTION WALLET.**
 
-[![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](LICENSE)
-[![Live Explorer](https://img.shields.io/badge/live-explorer.onuros.com-cyan.svg)](https://explorer.onuros.com)
-[![WebAssembly](https://img.shields.io/badge/engine-WASM%20BLAKE3-brightgreen.svg)]()
+This repository contains the browser explorer UI, a legacy web-wallet interface, and WebAssembly source components. The bundled WASM verifier binary has been removed because the previous binary did not implement genuine checkpoint or innocence-proof verification. The browser miner is disabled until a validated block-template and proof-verification pipeline exists.
 
----
+## Current status
 
-## Directory Structure
+- Explorer pages display data obtained from the configured node/API. They do not independently establish consensus finality.
+- Checkpoint verification is disabled until a sound recursive STARK/FRI verifier exists and is independently reviewed.
+- Innocence/privacy-pool proof verification is disabled; no complete production relation or verifier is available.
+- Browser mining is disabled; no production template protocol or secure reward-submission path is available.
+- The web wallet is experimental and must not be used to secure real funds.
+- The source WASM crate is not sufficient by itself: a reproducible, reviewed binary must be built and verified before it can be served.
+- BIP157/158-style privacy claims are not established by the current code and must not be advertised as implemented.
 
-```
-onuros-explorer/
-├── crates/
-│   ├── mayo-core        # Post-quantum MAYO-3 signatures
-│   ├── onuros-protocol  # Notes, nullifiers & BIP 157 compact filters
-│   └── onuros-wasm      # WebAssembly compute engine (BLAKE3 & MAYO-3 in browser)
-├── web/
-│   ├── index.html       # Single-page web explorer, wallet, downloads & API docs
-│   ├── miner-worker.js  # Dedicated background WebWorker mining thread
-│   └── wormhole_wasm.wasm # Compiled WebAssembly binary (324 KB)
-```
+## Build
 
----
-
-## Features
-
-* **Real-Time WebSocket Feed:** Displays live 5-second blocks, STARK proof verification status, and transaction throughput.
-* **Non-Custodial Shielded Web Wallet:** Complete client-side wallet running in WebAssembly. Generates post-quantum MAYO-3 addresses (`ONRS_...`) and encrypts vaults with AES-256-GCM via the Web Crypto API.
-* **One-Click In-Browser PoW Miner:** Mine directly in the browser tab using WebAssembly BLAKE3 compute and earn 50 ONRS block rewards.
-* **Oblivious Filter Balance Sync:** Tests 32-byte BIP 157/158 compact filters locally with zero query leakage to nodes.
-* **Official Downloads Center:** Direct 1-click downloads for Desktop Wallet, CLI Miner, and Node Daemons.
-* **Developer & Exchange Integration Guide:** Complete JSON-RPC reference and deposit workflow documentation.
-
----
-
-## Building the WebAssembly Engine
+The source crate can be built for review with:
 
 ```bash
+cargo fmt --all -- --check
+cargo test --workspace --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo build --target wasm32-unknown-unknown --release -p onuros-wasm
-cp target/wasm32-unknown-unknown/release/onuros_wasm.wasm web/wormhole_wasm.wasm
 ```
 
----
+Do not copy or deploy a newly built WASM binary until its source, verifier semantics, public inputs, and build provenance have been independently reviewed. The UI intentionally refuses to load an unverified binary.
 
-## Running Locally
+## Release gates
 
-You can serve the `web/` directory with any static file server:
-
-```bash
-# Python 3
-cd web
-python -m http.server 8080
-```
-
-Visit `http://localhost:8080` in your web browser.
-
----
+1. Complete transaction-validity and checkpoint proof relations.
+2. Independent proof verification, including recursive child-proof verification.
+3. Canonical consensus and validated block admission.
+4. Privacy-preserving wallet scanning with client-side verification.
+5. Signed, reproducible WASM build and deployment hash verification.
+6. XSS/CSP review and independent web security testing.
 
 ## License
 
