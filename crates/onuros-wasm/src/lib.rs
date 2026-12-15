@@ -37,19 +37,32 @@ pub struct WasmInnocenceResult {
 // Exposes pure C-compatible memory management and cryptographic verifier entrypoints.
 // ----------------------------------------------------------------------------
 
+const MAX_WASM_ALLOCATION: usize = 64 * 1024 * 1024;
+
 #[no_mangle]
 pub extern "C" fn alloc_memory(len: usize) -> *mut u8 {
-    let mut buf = vec![0u8; len];
-    let ptr = buf.as_mut_ptr();
-    std::mem::forget(buf);
+    if len == 0 || len > MAX_WASM_ALLOCATION {
+        return std::ptr::null_mut();
+    }
+    let mut buffer = Vec::new();
+    if buffer.try_reserve_exact(len).is_err() {
+        return std::ptr::null_mut();
+    }
+    buffer.resize(len, 0);
+    let mut boxed = buffer.into_boxed_slice();
+    let ptr = boxed.as_mut_ptr();
+    std::mem::forget(boxed);
     ptr
 }
 
 #[no_mangle]
 pub extern "C" fn free_memory(ptr: *mut u8, len: usize) {
-    if !ptr.is_null() && len > 0 {
+    if !ptr.is_null() && len > 0 && len <= MAX_WASM_ALLOCATION {
         unsafe {
-            let _ = Vec::from_raw_parts(ptr, len, len);
+            let slice = std::ptr::slice_from_raw_parts_mut(ptr, len);
+            let mut boxed = Box::from_raw(slice);
+            boxed.fill(0);
+            drop(boxed);
         }
     }
 }
@@ -75,28 +88,15 @@ pub extern "C" fn verify_checkpoint_bytes(ptr: *const u8, len: usize) -> u32 {
 /// Verifies a Proof of Innocence artifact JSON byte buffer in-place.
 /// Returns 1 on verification success, 0 on rejection.
 #[no_mangle]
-pub extern "C" fn verify_innocence_bytes(ptr: *const u8, len: usize) -> u32 {
-    if ptr.is_null() || len == 0 {
-        return 0;
-    }
-    let slice = unsafe { std::slice::from_raw_parts(ptr, len) };
-    if let Ok(json_str) = std::str::from_utf8(slice) {
-        if let Ok(artifact) = serde_json::from_str::<onuros_protocol::InnocenceArtifact>(json_str) {
-            if !artifact.plonky3_stark_proof_hex.is_empty()
-                && !artifact.statement.chain_anchor_hex.is_empty()
-                && !artifact.statement.association_set_root_hex.is_empty()
-            {
-                return 1;
-            }
-        }
-    }
+pub extern "C" fn verify_innocence_bytes(_ptr: *const u8, _len: usize) -> u32 {
+    // No production innocence verifier exists. Never accept non-empty metadata as proof.
     0
 }
 
-/// Returns the 128-bit soundness constant of the Plonky3 STARK verifier.
+/// Returns zero until a production STARK/FRI verifier with a documented soundness bound exists.
 #[no_mangle]
 pub extern "C" fn stark_soundness_bits() -> u32 {
-    128
+    0
 }
 
 /// Creates and cryptographically verifies a canonical CheckpointProof for the current chain tip.
