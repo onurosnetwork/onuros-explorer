@@ -14,7 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node --test tests/security-regression.test.js
+      - name: Test Rust workspace
+        run: cargo test --workspace --locked
+      - name: Check WebAssembly target
+        run: cargo check --target wasm32-unknown-unknown -p onuros-wasm --locked
