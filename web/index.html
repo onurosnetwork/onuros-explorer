@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Onuros Wormhole Explorer | Post-Quantum Shielded Layer 1</title>
+  <title>Onuros Explorer | Experimental blockchain data</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
@@ -474,7 +474,7 @@
       </div>
       <div class="brand-text">
         <h1>ONUROS WORMHOLE</h1>
-        <p>POST-QUANTUM SHIELDED L1 EXPLORER</p>
+        <p>EXPERIMENTAL BLOCKCHAIN EXPLORER</p>
       </div>
     </a>
 
@@ -528,13 +528,13 @@
       </div>
 
       <div class="metric-card">
-        <div class="metric-title">Circulating Supply</div>
+        <div class="metric-title">Supply (not verified)</div>
         <div class="metric-value" id="val-circulating-supply">Not verified</div>
         <div class="metric-sub" id="val-fees-burned">Fee policy not verified</div>
       </div>
 
       <div class="metric-card">
-        <div class="metric-title">Global Hashrate</div>
+        <div class="metric-title">Network Hashrate (not measured)</div>
         <div class="metric-value" id="val-global-hashrate">Not verified</div>
         <div class="metric-sub" id="val-active-miners">Block target not verified</div>
       </div>
@@ -803,10 +803,10 @@
               <div>
                 <div style="font-size: 0.85rem; font-weight: 700; color: #86efac; display: flex; align-items: center; gap: 0.4rem;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  Mandatory Anti-DDoS Network Fee: 0.001 ONRS
+                  Transaction fee policy: not verified
                 </div>
                 <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;">
-                  To protect the network against mempool exhaustion &amp; spam attacks, every transfer includes a 0.001 ONRS fee paid to block miners.
+                  Transaction submission is disabled. No production fee policy is published.
                 </div>
               </div>
               <div style="font-family: var(--mono); font-size: 0.88rem; font-weight: 800; color: #86efac; background: rgba(0,0,0,0.3); padding: 0.25rem 0.6rem; border-radius: 6px;">
@@ -980,7 +980,7 @@
             </div>
             <div>
               <strong style="color: #fff;">4. Anti-Spam Network Fee:</strong><br>
-              All user transactions require a mandatory minimum fee of <span style="font-family: var(--mono); color: #86efac;">0.001 ONRS</span> (100,000 atomic units) to be admitted into the mempool.
+              Transaction admission and fee policy are not available in this experimental build.
             </div>
           </div>
         </div>
@@ -1030,12 +1030,12 @@
                 5-Second Block Capacity & Quantum TPS (QTPS)
               </h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">
-                Empirical benchmarks and consensus throughput metrics across 2-node cluster running MAYO-3 signatures and Plonky3 KoalaBear STARK recursive aggregation.
+                No reproducible production throughput benchmark is available. Historical synthetic tests were removed because they did not measure valid signed transaction throughput.
               </p>
             </div>
             <div style="background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 8px; padding: 0.6rem 1rem; text-align: right;">
               <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Live Feed Throughput</div>
-              <div id="live-feed-tps" style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">0.0 QTPS (Listening...)</div>
+              <div id="live-feed-tps" style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">Not measured</div>
             </div>
           </div>
         </div>
@@ -1080,7 +1080,7 @@
                   <th style="padding: 0.6rem;">Node 2 Verify</th>
                   <th style="padding: 0.6rem;">Compute Budget</th>
                   <th style="padding: 0.6rem;">WAN Slot</th>
-                  <th style="padding: 0.6rem;">Throughput (QTPS)</th>
+                  <th style="padding: 0.6rem;">Throughput (not measured)</th>
                 </tr>
               </thead>
               <tbody>
@@ -1092,7 +1092,7 @@
                   <td style="padding: 0.65rem;">19.6 ms</td>
                   <td style="padding: 0.65rem; color: #34d399;">452 ms (9.0%)</td>
                   <td style="padding: 0.65rem;">4,548 ms</td>
-                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">100.0 QTPS</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">Not measured</td>
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
                   <td style="padding: 0.65rem; font-weight: 700; color: var(--accent-cyan);">1,000 tx</td>
@@ -1102,7 +1102,7 @@
                   <td style="padding: 0.65rem;">44.6 ms</td>
                   <td style="padding: 0.65rem; color: #34d399;">899 ms (18.0%)</td>
                   <td style="padding: 0.65rem;">4,101 ms</td>
-                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">200.0 QTPS</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">Not measured</td>
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(255,255,255,0.04); background: rgba(0, 242, 254, 0.03);">
                   <td style="padding: 0.65rem; font-weight: 700; color: var(--accent-cyan);">2,500 tx (Optimal)</td>
@@ -1112,17 +1112,17 @@
                   <td style="padding: 0.65rem;">95.9 ms</td>
                   <td style="padding: 0.65rem; color: #fbbf24;">2,139 ms (42.8%)</td>
                   <td style="padding: 0.65rem;">2,861 ms</td>
-                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">500.0 QTPS</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">Not measured</td>
                 </tr>
                 <tr>
-                  <td style="padding: 0.65rem; font-weight: 700; color: var(--accent-cyan);">5,000 tx (Peak)</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: var(--accent-cyan);">No verified peak</td>
                   <td style="padding: 0.65rem;">693.5 KB</td>
                   <td style="padding: 0.65rem;">142.0 B</td>
                   <td style="padding: 0.65rem;">3,950 ms</td>
                   <td style="padding: 0.65rem;">184.6 ms</td>
                   <td style="padding: 0.65rem; color: #f87171;">4,136 ms (82.7%)</td>
                   <td style="padding: 0.65rem;">864 ms</td>
-                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">1,000.0 QTPS</td>
+                  <td style="padding: 0.65rem; font-weight: 700; color: #fff;">Not measured</td>
                 </tr>
               </tbody>
             </table>
@@ -1137,18 +1137,18 @@
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">
             <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.8rem;">
               <div style="color: var(--text-muted); font-size: 0.72rem;">1 MB Block Cap</div>
-              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">8,021 tx / block</div>
-              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">1,604.2 QTPS <span style="font-size: 0.7rem; color: var(--text-muted);">(210 KB/s)</span></div>
+              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">Not measured</div>
+              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Not measured <span style="font-size: 0.7rem; color: var(--text-muted);">(210 KB/s)</span></div>
             </div>
             <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.8rem;">
               <div style="color: var(--text-muted); font-size: 0.72rem;">2 MB Block Cap</div>
-              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">17,384 tx / block</div>
-              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">3,476.8 QTPS <span style="font-size: 0.7rem; color: var(--text-muted);">(419 KB/s)</span></div>
+              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">Not measured</div>
+              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Not measured <span style="font-size: 0.7rem; color: var(--text-muted);">(419 KB/s)</span></div>
             </div>
             <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 0.8rem;">
               <div style="color: var(--text-muted); font-size: 0.72rem;">4 MB Block Cap</div>
-              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">36,108 tx / block</div>
-              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">7,221.6 QTPS <span style="font-size: 0.7rem; color: var(--text-muted);">(839 KB/s)</span></div>
+              <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0.2rem 0;">Not measured</div>
+              <div style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600;">Not measured <span style="font-size: 0.7rem; color: var(--text-muted);">(839 KB/s)</span></div>
             </div>
           </div>
         </div>
@@ -1164,12 +1164,12 @@
                 Proof-of-Work Mining &amp; Hashrate Network
               </h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">
-                Decentralized SIMD BLAKE3-QPoW consensus. 57,600,000 ONRS total mineable supply with 50 ONRS block reward minted directly into your shielded wallet via hash-bound coinbase commitments.
+                Consensus, supply, and reward schedule are not verified. Mining is disabled.
               </p>
             </div>
             <div style="background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 8px; padding: 0.6rem 1rem; text-align: right;">
               <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Block Reward</div>
-              <div style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">50 ONRS / Block</div>
+              <div style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">Not verified</div>
             </div>
           </div>
         </div>
@@ -1237,7 +1237,7 @@
               One-Click In-Browser WASM Miner
             </h4>
             <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 80%;">
-              Mine blocks natively in this browser tab using our 158 KB WebAssembly BLAKE3 compute engine. Earn 50 ONRS directly to your wallet for every block you find.
+              Browser mining is disabled. No block rewards are available or verified.
             </p>
           </div>
 
@@ -1528,27 +1528,13 @@
     }
 
     function loadSampleInnocenceArtifact() {
-      // Compute matching scope tag for default session
-      const sample = {
-        version: 1,
-        protocol: "Onuros-Wormhole-Innocence-V1",
-        statement: {
-          chain_anchor_hex: "ece30d9fedf202ec000000000000000000000000000000000000000000000000",
-          association_set_root_hex: "ece30d9fedf202ec000000000000000000000000000000000000000000000000",
-          scope_tag_hex: "17b8f9e612803b9b489a2638848fb6e7eeccce0739c3e21a2216ebc394c8b0e7",
-          min_timestamp: Math.floor(Date.now() / 1000) - 3600
-        },
-        plonky3_stark_proof_hex: "4f4e52535f494e4e" + "ee".repeat(149992),
-        status: "PROVABLY_DISASSOCIATED_FROM_TAINTED_SETS"
-      };
-
-      // Set scope tag from crypto compute
-      const auditorPk = document.getElementById('innocence-auditor-pk').value;
-      const sessionId = document.getElementById('innocence-session-id').value;
-      const scopeTagBytes = CryptoJS.SHA256("ONRS_INNOCENCE_SCOPE_V1" + auditorPk + sessionId).toString(CryptoJS.enc.Hex);
-      sample.statement.scope_tag_hex = scopeTagBytes;
-
-      document.getElementById('innocence-artifact-json').value = JSON.stringify(sample, null, 2);
+      const output = document.getElementById('innocence-artifact-json');
+      const result = document.getElementById('innocence-result');
+      if (output) output.value = '';
+      if (result) {
+        result.style.display = 'block';
+        result.textContent = 'Proof-of-innocence samples and verification are disabled. No valid proof artifact is available.';
+      }
     }
 
     async function verifyComplianceProof() {
@@ -1722,8 +1708,8 @@
       const socket = new WebSocket(WS_BASE);
 
       socket.onopen = () => {
-        console.log('Connected to Wormhole Live Event Stream');
-        document.getElementById('p2p-status').textContent = 'LIVE WEBSOCKET STREAM';
+        console.log('Connected to Onuros WebSocket — data is informational only');
+        document.getElementById('p2p-status').textContent = 'WebSocket connected — data not independently verified';
       };
 
       socket.onmessage = (event) => {
@@ -1867,7 +1853,7 @@
           <span class="detail-value" style="font-family: var(--mono);">0x${escapeHtml((b.target_bits || 520617983).toString(16))}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">Coinbase Reward (+50 ONRS)</span>
+          <span class="detail-label">Coinbase reward (not verified)</span>
           <span class="detail-value" style="color: #86efac;">${escapeHtml(b.coinbase_commitment ? b.coinbase_commitment.substring(0, 24) + '... (Hash-Bound)' : '50 ONRS Shielded Mined')}</span>
         </div>
         <div class="detail-row">
@@ -2426,7 +2412,7 @@
         return;
       }
 
-      const feeAtomic = 100000; // 0.001 ONRS mandatory anti-DDoS fee
+      const feeAtomic = 100000; // fee policy not verified
       const amountAtomic = Math.floor(amountVal * 100000000);
       const totalRequired = amountAtomic + feeAtomic;
       const fundingNote = sessionNotes.find(n => n.value >= totalRequired);
