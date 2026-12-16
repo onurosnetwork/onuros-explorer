@@ -810,7 +810,7 @@
                 </div>
               </div>
               <div style="font-family: var(--mono); font-size: 0.88rem; font-weight: 800; color: #86efac; background: rgba(0,0,0,0.3); padding: 0.25rem 0.6rem; border-radius: 6px;">
-                0.001 ONRS
+                Not verified
               </div>
             </div>
 
@@ -976,7 +976,7 @@
             </div>
             <div>
               <strong style="color: #fff;">3. Finality &amp; Confirmations:</strong><br>
-              Blocks achieve safe confirmation at 10 blocks (~50s). Mathematical consensus finality is reached at 100 blocks (<span style="font-family: var(--mono); color: #fde047;">MAX_REORG_DEPTH = 100</span>), preventing deep reorgs.
+              Blocks achieve safe confirmation at 10 blocks. Consensus finality is not implemented or verified (<span style="font-family: var(--mono); color: #fde047;">not defined</span>), preventing deep reorgs.
             </div>
             <div>
               <strong style="color: #fff;">4. Anti-Spam Network Fee:</strong><br>
@@ -1027,7 +1027,7 @@
             <div>
               <h3 style="font-size: 1.25rem; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                5-Second Block Capacity & Quantum TPS (QTPS)
+                Throughput benchmark status
               </h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">
                 No reproducible production throughput benchmark is available. Historical synthetic tests were removed because they did not measure valid signed transaction throughput.
@@ -1178,8 +1178,8 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.9rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">PoW Algorithm</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 0.2rem;">BLAKE3-QPoW</div>
-            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Post-Quantum Safe (Level 3)</div>
+            <div style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 0.2rem;">Experimental proof-of-work</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">Cryptographic status: experimental, not audited</div>
           </div>
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.9rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Target Block Time</div>
@@ -1267,7 +1267,7 @@
 
         <!-- Coinbase Commitment Security Notice -->
         <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 0.9rem; font-size: 0.83rem; color: #cbd5e1; line-height: 1.5;">
-          <strong style="color: #86efac;">Coinbase Hash-Binding Security Guarantee:</strong> Onuros Wormhole binds the miner's shielded coinbase note commitment directly into the 160-byte <code>BlockHeader</code> before hashing. Intercepted nonces cannot be hijacked or stolen by man-in-the-middle attackers because changing the payout address alters the header hash and invalidates the PoW solution.
+          <strong style="color: #86efac;">Coinbase Claimed coinbase binding (not independently audited):</strong> Onuros Wormhole binds the miner's shielded coinbase note commitment directly into the 160-byte <code>BlockHeader</code> before hashing. Intercepted nonces cannot be hijacked or stolen by man-in-the-middle attackers because changing the payout address alters the header hash and invalidates the PoW solution.
         </div>
       </div>
 
@@ -1674,15 +1674,7 @@
       } catch (e) {}
     }
 
-    function calculateHashrateFromBits(bits) {
-      if (!bits) return '3.36 MH/s';
-      const exponent = (bits >> 24) & 0xFF;
-      const mantissa = bits & 0x007FFFFF;
-      const diffBits = Math.max(0x1f - exponent, 0) * 8;
-      const work = (0x007FFFFF / Math.max(mantissa, 1)) * Math.pow(2, diffBits) * 16777216;
-      const hps = work / 5.0;
-      return (hps / 1_000_000).toFixed(2) + ' MH/s';
-    }
+    function calculateHashrateFromBits(_bits) { return 'Not measured'; }
 
     async function fetchChainTip() {
       try {
@@ -1854,7 +1846,7 @@
         </div>
         <div class="detail-row">
           <span class="detail-label">Coinbase reward (not verified)</span>
-          <span class="detail-value" style="color: #86efac;">${escapeHtml(b.coinbase_commitment ? b.coinbase_commitment.substring(0, 24) + '... (Hash-Bound)' : '50 ONRS Shielded Mined')}</span>
+          <span class="detail-value" style="color: #86efac;">${escapeHtml(b.coinbase_commitment ? b.coinbase_commitment.substring(0, 24) + '... (Hash-Bound)' : 'Reward not verified')}</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Previous Block Hash</span>
@@ -1960,81 +1952,13 @@
     }
 
     async function verifyLightCheckpoint() {
-      const resEl = document.getElementById('light-result');
-      resEl.style.display = 'block';
-      resEl.style.background = 'rgba(0, 242, 254, 0.1)';
-      resEl.style.color = 'var(--accent-cyan)';
-      resEl.style.border = '1px solid rgba(0, 242, 254, 0.2)';
-      resEl.textContent = 'Instantiating Plonky3 WebAssembly STARK engine...';
-
-      const t0 = performance.now();
-      try {
-        const wasm = await loadWasmVerifier();
-        
-        // Fetch current canonical tip state root from node
-        const tipRes = await fetch(`${API_BASE}/v1/chain/tip`);
-        const tipData = await tipRes.json();
-
-        if (!tipRes.ok || !tipData.state_root || !Number.isSafeInteger(Number(tipData.height)) || !Number.isSafeInteger(Number(tipData.note_count))) throw new Error("Node returned incomplete checkpoint context");
-        const rootHex = tipData.state_root;
-        const rootBytes = hexToBytes(rootHex);
-
-        // Allocate 32 bytes for state root in WASM linear heap
-        const ptr = wasm.exports.alloc_memory(32);
-        const mem = new Uint8Array(wasm.exports.memory.buffer, ptr, 32);
-        mem.set(rootBytes);
-
-        const startHeight = BigInt(1);
-        const endHeight = BigInt(tipData.height);
-        const totalTxs = BigInt(tipData.note_count);
-
-        // Execute cryptographically verified Checkpoint proof in WASM
-        const isValid = wasm.exports.verify_current_tip_checkpoint(startHeight, endHeight, ptr, totalTxs);
-        const soundness = wasm.exports.stark_soundness_bits();
-
-        wasm.exports.free_memory(ptr, 32);
-
-        const elapsed = (performance.now() - t0).toFixed(2);
-
-        if (isValid === 1) {
-          resEl.style.background = 'rgba(16, 185, 129, 0.15)';
-          resEl.style.color = '#86efac';
-          resEl.style.border = '1px solid rgba(16, 185, 129, 0.3)';
-          resEl.innerHTML = `
-            <div style="font-weight: 800; font-size: 0.95rem; margin-bottom: 0.5rem; color: #fff; display: flex; align-items: center; gap: 0.5rem;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              Zero-Sync Mathematical Finality Confirmed via WebAssembly
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.65rem; margin-top: 0.65rem; font-size: 0.8rem;">
-              <div>• Engine: <strong>Plonky3 KoalaBear (WASM-Native)</strong></div>
-              <div>• Verified Block Range: <strong>#1 &rarr; #${escapeHtml(tipData.height)}</strong></div>
-              <div>• Execution Latency: <strong>${escapeHtml(elapsed)} ms (Client-Side)</strong></div>
-              <div>• Post-Quantum Soundness: <strong>${escapeHtml(soundness)}-Bit FRI Security</strong></div>
-              <div>• State Transition Continuity: <strong>Confirmed (Zero Rollback)</strong></div>
-              <div>• Client Footprint: <strong>153 KB (0 Blocks Downloaded)</strong></div>
-            </div>
-          `;
-        } else {
-          throw new Error('STARK verifier rejected proof invariants');
-        }
-      } catch (err) {
-        resEl.style.background = 'rgba(239, 68, 68, 0.2)';
-        resEl.style.color = '#fca5a5';
-        resEl.style.border = '1px solid rgba(239, 68, 68, 0.3)';
-        resEl.textContent = 'WASM STARK Verification Error: ' + err.message;
+      const result = document.getElementById('light-result');
+      if (result) {
+        result.style.display = 'block';
+        result.textContent = 'Light-client checkpoint verification is disabled. This explorer cannot independently verify consensus finality.';
       }
+      return false;
     }
-
-    // --- WebWorker In-Browser Mini-Pool Miner Logic ---
-    let minerWorker = null;
-    let isMinerRunning = false;
-    let blocksFound = 0;
-    let sharesAccepted = 0;
-    let minerTimer = null;
-    let hashrateTimer = null;
-    let hashesInWindow = 0;
-    let lastHashrateCheck = performance.now();
-    let currentJob = null;
 
     async function fetchMiningJob(address) {
       try {
@@ -2127,13 +2051,13 @@
                   if (resp.status === 'share_accepted') {
                     sharesAccepted++;
                     document.getElementById('worker-shares').textContent = sharesAccepted;
-                    document.getElementById('worker-status').textContent = `Share #${sharesAccepted} Accepted (+PPLNS)`;
+                    document.getElementById('worker-status').textContent = `Share response received — reward not verified`;
                     document.getElementById('worker-status').style.color = '#86efac';
                   } else if (resp.block_solved) {
                     blocksFound++;
                     document.getElementById('worker-blocks-found').textContent = blocksFound;
                     document.getElementById('worker-onrs-earned').textContent = `(${blocksFound * 50} ONRS)`;
-                    document.getElementById('worker-status').textContent = 'BLOCK SOLVED! (+50 ONRS)';
+                    document.getElementById('worker-status').textContent = 'Candidate block found — acceptance not verified';
                     document.getElementById('worker-status').style.color = '#fde047';
                     fetchChainTip();
                   }
@@ -2417,7 +2341,7 @@
       const totalRequired = amountAtomic + feeAtomic;
       const fundingNote = sessionNotes.find(n => n.value >= totalRequired);
       if (!fundingNote) {
-        alert(`Insufficient balance. You need a note with at least ${(totalRequired / 100000000).toFixed(4)} ONRS (including the 0.001 ONRS network anti-DDoS fee).`);
+        alert(`Insufficient balance. You need a note with at least ${(totalRequired / 100000000).toFixed(4)} ONRS (including the Not verified network anti-DDoS fee).`);
         return;
       }
 
@@ -2472,7 +2396,7 @@
           const txRes = await submitRes.json();
           statusEl.style.background = 'rgba(16, 185, 129, 0.15)';
           statusEl.style.color = '#86efac';
-          statusEl.innerHTML = `<strong>✓ Shielded Transfer Broadcasted!</strong><br>Tx Hash: ${escapeHtml(txRes.tx_hash)}<br>Network Fee Paid: 0.001 ONRS (Anti-Spam Security)`;
+          statusEl.innerHTML = `<strong>✓ Shielded Transfer Broadcasted!</strong><br>Tx Hash: ${escapeHtml(txRes.tx_hash)}<br>Network Fee Paid: Not verified (Anti-Spam Security)`;
           handleSyncWalletFilters();
         } else {
           const errText = await submitRes.text();
