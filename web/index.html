@@ -1683,7 +1683,7 @@
               if (hashrateEl) hashrateEl.textContent = calculateHashrateFromBits(block.target_bits);
             }
 
-            const circulating = ((block.height * 50) + 1_000_000).toLocaleString();
+            const circulating = 'Not reported by node';
             const circEl = document.getElementById('val-circulating-supply');
             if (circEl) circEl.textContent = circulating;
           }
