@@ -4,6 +4,7 @@
 //! Has zero imports so it can be natively instantiated by any browser via `WebAssembly.instantiate`.
 
 use serde::{Deserialize, Serialize};
+use zeroize::Zeroize;
 use onuros_protocol::CheckpointProof;
 
 #[derive(Serialize, Deserialize)]
@@ -235,7 +236,9 @@ fn string_to_ptr(s: String) -> *mut u8 {
 pub extern "C" fn free_string(ptr: *mut u8) {
     if !ptr.is_null() {
         unsafe {
-            let _ = std::ffi::CString::from_raw(ptr as *mut std::ffi::c_char);
+            let mut bytes =
+                std::ffi::CString::from_raw(ptr as *mut std::ffi::c_char).into_bytes_with_nul();
+            bytes.zeroize();
         }
     }
 }
