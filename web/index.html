@@ -737,13 +737,13 @@
           <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
               <div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Shielded Stealth Address</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Shielded Stealth Cumulative Emission</div>
                 <div style="font-size: 0.95rem; font-family: var(--mono); color: var(--accent-cyan); word-break: break-all; margin-top: 0.2rem;" id="wallet-active-address">
                   ONRS_...
                 </div>
               </div>
               <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <button class="btn btn-secondary" onclick="copyWalletAddress()" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">Copy Address</button>
+                <button class="btn btn-secondary" onclick="copyWalletCumulative Emission()" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">Copy Cumulative Emission</button>
                 <button class="btn btn-secondary" id="btn-enroll-bio" onclick="handleEnrollBiometrics()" style="padding: 0.4rem 0.8rem; font-size: 0.75rem; color: #86efac; border-color: rgba(16, 185, 129, 0.4); display: none;">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 2px;"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
                   FaceID / TouchID
@@ -761,7 +761,7 @@
                 <div style="font-size: 0.72rem; color: #86efac;" id="wallet-notes-count">0 Unspent Shielded Notes</div>
               </div>
               <div>
-                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Privacy Status</div>
+                <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Privacy Era Emission</div>
                 <div style="font-size: 1.1rem; font-weight: 700; color: #86efac; margin-top: 0.4rem; display: flex; align-items: center; gap: 0.4rem;">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#86efac" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                   100% Shielded (Zero Transparent)
@@ -787,7 +787,7 @@
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
               <div class="form-group" style="margin-bottom: 0;">
-                <label>Recipient Address (ONRS_...)</label>
+                <label>Recipient Cumulative Emission (ONRS_...)</label>
                 <input type="text" id="wallet-send-recipient" placeholder="ONRS_...">
               </div>
               <div class="form-group" style="margin-bottom: 0;">
@@ -965,7 +965,7 @@
           </h4>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; font-size: 0.85rem; color: var(--text-muted);">
             <div>
-              <strong style="color: #fff;">1. Deposit Addresses:</strong><br>
+              <strong style="color: #fff;">1. Deposit Cumulative Emissiones:</strong><br>
               Exchanges generate unique user deposit addresses using MAYO-3 (<span style="font-family: var(--mono); color: var(--accent-cyan);">ONRS_...</span>, 69 characters). Each address is a 32-byte BLAKE3 commitment of the exchange public key.
             </div>
             <div>
@@ -1162,12 +1162,12 @@
                 Proof-of-Work Mining &amp; Hashrate Network
               </h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">
-                Decentralized SIMD BLAKE3-QPoW consensus. 57,600,000 ONRS total mineable supply with 50 ONRS block reward minted directly into your shielded wallet via hash-bound coinbase commitments.
+                Decentralized SIMD BLAKE3-QPoW consensus. 25,228,800 ONRS total mineable supply with 50 ONRS block reward minted directly into your shielded wallet via hash-bound coinbase commitments.
               </p>
             </div>
             <div style="background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 8px; padding: 0.6rem 1rem; text-align: right;">
               <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Block Reward</div>
-              <div style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">50 ONRS / Block</div>
+              <div style="font-size: 1.15rem; font-weight: 800; color: var(--accent-cyan); font-family: var(--mono);">0.50 ONRS initial reward</div>
             </div>
           </div>
         </div>
@@ -1191,8 +1191,8 @@
           </div>
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.9rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Total PoW Cap</div>
-            <div style="font-size: 1.15rem; font-weight: 700; color: #a78bfa; margin-top: 0.2rem;">57,600,000 ONRS</div>
-            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">90% of Main Supply</div>
+            <div style="font-size: 1.15rem; font-weight: 700; color: #a78bfa; margin-top: 0.2rem;">25,228,800 ONRS</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem;">100% of Main Supply</div>
           </div>
           <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 0.9rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Mini-Pool Round Shares</div>
@@ -1235,13 +1235,13 @@
               One-Click In-Browser WASM Miner
             </h4>
             <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 80%;">
-              Mine blocks natively in this browser tab using our 158 KB WebAssembly BLAKE3 compute engine. Earn 50 ONRS directly to your wallet for every block you find.
+              Mine blocks natively in this browser tab using our 158 KB WebAssembly BLAKE3 compute engine. Earn the scheduled block reward (0.50 ONRS at launch; halves every 25,228,800 blocks).
             </p>
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;">
             <div class="form-group" style="flex: 1; min-width: 280px; margin: 0;">
-              <label style="color: #cbd5e1; font-weight: 600;">Your Payout Address (ONRS_...)</label>
+              <label style="color: #cbd5e1; font-weight: 600;">Your Payout Cumulative Emission (ONRS_...)</label>
               <input type="text" id="browser-miner-address" placeholder="ONRS_d2216f22ea54e20fc..." style="width: 100%;">
             </div>
             <button id="btn-toggle-miner" class="btn" onclick="toggleBrowserMiner()" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #86efac; min-width: 140px; padding: 0.75rem;">
@@ -1252,7 +1252,7 @@
           <!-- WebWorker Telemetry -->
           <div id="browser-miner-telemetry" style="display: none; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 1rem; font-family: var(--mono); font-size: 0.85rem;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: #cbd5e1; flex-wrap: wrap; gap: 0.5rem;">
-              <span>Status: <span id="worker-status" style="color: #86efac; font-weight: bold;">Initializing WASM...</span></span>
+              <span>Era Emission: <span id="worker-status" style="color: #86efac; font-weight: bold;">Initializing WASM...</span></span>
               <span>Hashrate: <span id="worker-hashrate" style="color: var(--accent-cyan); font-weight: bold;">0.00 MH/s</span></span>
             </div>
             <div style="display: flex; justify-content: space-between; color: #94a3b8; flex-wrap: wrap; gap: 0.5rem;">
@@ -1279,7 +1279,7 @@
         </div>
 
         <div class="form-group">
-          <label>Your MAYO-3 Shielded Address</label>
+          <label>Your MAYO-3 Shielded Cumulative Emission</label>
           <input type="text" id="faucet-addr" placeholder="e.g. 719a766949db1d4291bfc44959bceaa3604e0705b442866c0d2d5686a1a91b82">
         </div>
 
@@ -1303,27 +1303,27 @@
       <!-- Genesis Vesting View -->
       <div id="tab-genesis" class="faucet-box" style="display: none; flex-direction: column; gap: 1.25rem;">
         <div>
-          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Genesis Allocation &amp; Consensus Timelock Audit</h3>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Genesis Reward / Block &amp; Consensus Timelock Audit</h3>
           <p style="color: var(--text-muted); font-size: 0.88rem;">
-            64,000,000 ONRS Main Supply. 10% Team Pre-Mine (6,400,000 ONRS) locked into 10 distinct MAYO-3 addresses with mathematical consensus timelocks enforced by Plonky3 STARK spend circuits.
+            25,228,800 ONRS maximum supply. No premine, presale, instamine or foundation tax; 100% is mined by proof of work. Initial reward is 0.50 ONRS and halves every 25,228,800 blocks.
           </p>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; width: 100%;">
           <div style="background: rgba(0,242,254,0.06); border: 1px solid rgba(0,242,254,0.2); border-radius: 10px; padding: 1rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted);">TEAM PRE-MINE</div>
-            <div style="font-size: 1.3rem; font-weight: 800; font-family: var(--mono); color: var(--accent-cyan);">6,400,000 ONRS</div>
-            <div style="font-size: 0.75rem; color: #86efac;">10.0% of Main Supply (10 Wallets)</div>
+            <div style="font-size: 1.3rem; font-weight: 800; font-family: var(--mono); color: var(--accent-cyan);">0 ONRS</div>
+            <div style="font-size: 0.75rem; color: #86efac;">0% premine</div>
           </div>
           <div style="background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; padding: 1rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted);">POW MINED SUPPLY</div>
-            <div style="font-size: 1.3rem; font-weight: 800; font-family: var(--mono); color: var(--accent-green);">57,600,000 ONRS</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">90.0% Mined over 25 Years</div>
+            <div style="font-size: 1.3rem; font-weight: 800; font-family: var(--mono); color: var(--accent-green);">25,228,800 ONRS</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">100% fair-launch PoW</div>
           </div>
           <div style="background: rgba(138,43,226,0.06); border: 1px solid rgba(138,43,226,0.2); border-radius: 10px; padding: 1rem;">
             <div style="font-size: 0.75rem; color: var(--text-muted);">VESTING CADENCE</div>
-            <div style="font-size: 1.1rem; font-weight: 800; font-family: var(--mono); color: #c084fc;">6-Mo Cliff + Annual</div>
-            <div style="font-size: 0.75rem; color: var(--text-muted);">Consensus Enforced MTP</div>
+            <div style="font-size: 1.1rem; font-weight: 800; font-family: var(--mono); color: #c084fc;">No Vesting</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">100% Fair-Launch PoW</div>
           </div>
         </div>
 
@@ -1332,15 +1332,15 @@
             <thead>
               <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left;">
                 <th style="padding: 0.6rem;">#</th>
-                <th style="padding: 0.6rem;">Vesting Month</th>
-                <th style="padding: 0.6rem;">Allocation</th>
-                <th style="padding: 0.6rem;">Status</th>
-                <th style="padding: 0.6rem;">Address</th>
-                <th style="padding: 0.6rem;">Note Commitment</th>
+                <th style="padding: 0.6rem;">Block Range</th>
+                <th style="padding: 0.6rem;">Reward / Block</th>
+                <th style="padding: 0.6rem;">Era Emission</th>
+                <th style="padding: 0.6rem;">Cumulative Emission</th>
+                <th style="padding: 0.6rem;">Supply %</th>
               </tr>
             </thead>
             <tbody id="genesis-table-body">
-              <tr><td colspan="6" style="padding: 1.5rem; text-align: center; color: var(--text-muted);">Loading consensus allocations...</td></tr>
+              <tr><td colspan="6" style="padding: 1.5rem; text-align: center; color: var(--text-muted);">Loading proof-of-work emission schedule...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1546,25 +1546,40 @@
       const tbody = document.getElementById('genesis-table-body');
       try {
         const resp = await fetch(API_BASE + '/v1/chain/genesis');
-        if (resp.ok) {
-          const data = await resp.json();
-          tbody.innerHTML = data.allocations.map(a => `
+        if (!resp.ok) throw new Error('Genesis endpoint returned HTTP ' + resp.status);
+        const data = await resp.json();
+        const defEl = document.getElementById('genesis-fair-launch-def');
+        if (defEl && data.fair_launch_definition) defEl.textContent = data.fair_launch_definition;
+        const premineEl = document.getElementById('genesis-premine-val');
+        if (premineEl) premineEl.textContent = Number(data.team_premine_total_onrs || 0).toLocaleString() + ' ONRS';
+        const capEl = document.getElementById('genesis-cap-val');
+        if (capEl) capEl.textContent = Number(data.total_main_supply_onrs || 25228800).toLocaleString() + ' ONRS';
+
+        const interval = Number(data.halving_interval_blocks || 25228800);
+        let rewardAtomic = Math.round(Number(data.initial_reward_onrs || 0.5) * 100000000);
+        let cumulative = 0;
+        const rows = [];
+        for (let era = 0; era < 26; era++) {
+          const eraEmission = interval * rewardAtomic / 100000000;
+          cumulative += eraEmission;
+          const startBlock = era * interval;
+          const endBlock = (era + 1) * interval - 1;
+          const pct = ((cumulative / Number(data.total_main_supply_onrs || 25228800)) * 100).toFixed(4);
+          rows.push(`
             <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-              <td style="padding: 0.75rem 0.6rem; color: var(--accent-cyan); font-weight: 700;">Wallet ${a.index}</td>
-              <td style="padding: 0.75rem 0.6rem; font-weight: 700;">Month ${a.unlock_month}</td>
-              <td style="padding: 0.75rem 0.6rem; color: #fff;">${Number(a.amount_onrs).toLocaleString()} ONRS</td>
-              <td style="padding: 0.75rem 0.6rem;">
-                <span style="background: rgba(239,68,68,0.15); color: #fca5a5; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem;">
-                  🔒 LOCKED (${Math.ceil(a.time_until_unlock_secs / 86400)} days)
-                </span>
-              </td>
-              <td style="padding: 0.75rem 0.6rem; color: var(--text-muted);">${a.address.substring(0, 16)}...${a.address.slice(-6)}</td>
-              <td style="padding: 0.75rem 0.6rem; color: var(--text-muted);">${a.note_commitment_hex.substring(0, 16)}...</td>
+              <td style="padding: 0.75rem 0.6rem; color: var(--accent-cyan); font-weight: 700;">Era ${era}</td>
+              <td style="padding: 0.75rem 0.6rem; font-weight: 600;">${startBlock.toLocaleString()} – ${endBlock.toLocaleString()}</td>
+              <td style="padding: 0.75rem 0.6rem; color: #86efac; font-weight: 700;">${(rewardAtomic / 100000000).toFixed(8)} ONRS</td>
+              <td style="padding: 0.75rem 0.6rem; color: #fff;">${eraEmission.toLocaleString(undefined, { maximumFractionDigits: 8 })} ONRS</td>
+              <td style="padding: 0.75rem 0.6rem; color: #c084fc;">${cumulative.toLocaleString(undefined, { maximumFractionDigits: 8 })} ONRS</td>
+              <td style="padding: 0.75rem 0.6rem; color: #86efac;">${pct}%</td>
             </tr>
-          `).join('');
+          `);
+          rewardAtomic = Math.floor(rewardAtomic / 2);
         }
+        tbody.innerHTML = rows.join('');
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="6" style="padding: 1rem; color: #fca5a5; text-align: center;">Failed to load genesis allocations: ${err.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="padding: 1rem; color: #fca5a5; text-align: center;">Failed to load emission schedule: ${err.message}</td></tr>`;
       }
     }
 
@@ -1627,9 +1642,9 @@
           document.getElementById('val-hash-short').textContent = data.tip_hash.substring(0, 12) + '...';
           document.getElementById('light-state-root').value = data.state_root;
 
-          const circulating = ((data.height * 50) + 1_000_000).toLocaleString();
+          const circulating = 'Not reported by node';
           const circEl = document.getElementById('val-circulating-supply');
-          if (circEl) circEl.textContent = circulating + ' ONRS';
+          if (circEl) circEl.textContent = circulating;
 
           if (blockHistory.length > 0 && blockHistory[0].target_bits) {
             const hashrateEl = document.getElementById('val-global-hashrate');
@@ -1670,7 +1685,7 @@
 
             const circulating = ((block.height * 50) + 1_000_000).toLocaleString();
             const circEl = document.getElementById('val-circulating-supply');
-            if (circEl) circEl.textContent = circulating + ' ONRS';
+            if (circEl) circEl.textContent = circulating;
           }
         } catch (e) {
           console.error('WS parse error:', e);
@@ -1750,7 +1765,7 @@
                   <tr style="background: rgba(15, 23, 42, 0.8);">
                     <th style="padding: 0.5rem;">#</th>
                     <th style="padding: 0.5rem;">Spent Nullifier</th>
-                    <th style="padding: 0.5rem;">Output Note Commitment</th>
+                    <th style="padding: 0.5rem;">Output Supply %</th>
                     <th style="padding: 0.5rem;">Fee</th>
                     <th style="padding: 0.5rem;">Type</th>
                   </tr>
@@ -1873,7 +1888,7 @@
           const data = await res.json();
           resEl.style.background = 'rgba(16, 185, 129, 0.2)';
           resEl.style.color = '#86efac';
-          resEl.innerHTML = `✓ Successfully claimed ${amount} ONRS!<br><span style="font-size:0.75rem; color:#fff;">Note Commitment: ${data.commitment_hex.substring(0, 32)}... (Mining in next block)</span>`;
+          resEl.innerHTML = `✓ Successfully claimed ${amount} ONRS!<br><span style="font-size:0.75rem; color:#fff;">Supply %: ${data.commitment_hex.substring(0, 32)}... (Mining in next block)</span>`;
         } else {
           throw new Error('Node error ' + res.status);
         }
@@ -2432,7 +2447,7 @@
       }
     }
 
-    function copyWalletAddress() {
+    function copyWalletCumulative Emission() {
       if (sessionKeypair && sessionKeypair.address) {
         navigator.clipboard.writeText(sessionKeypair.address);
         alert('Shielded address copied to clipboard:\n' + sessionKeypair.address);
